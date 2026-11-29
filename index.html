@@ -10,17 +10,34 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #0b0d10; color: #f3f4f6; }
-    .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #12151a; }
-    ::-webkit-scrollbar-thumb { background: #2b313c; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #0b0d10;
+      color: #f3f4f6;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #12151a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2b313c;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
   </style>
 </head>
 <body class="min-h-screen selection:bg-red-600 selection:text-white">
 
-  <!-- PANTALLA DE LOGIN PRIVADO -->
+  <!-- ==================== PANTALLA DE LOGIN PRIVADO ==================== -->
   <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-zinc-900 via-[#0b0d10] to-black">
     <div class="w-full max-w-md bg-[#13161c] border border-zinc-800/90 rounded-2xl shadow-2xl overflow-hidden">
       <div class="h-1.5 bg-gradient-to-r from-[#d5001c] via-red-500 to-amber-500"></div>
@@ -48,13 +65,15 @@
 
           <div>
             <label id="auth-pass-label" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Contraseña Maestra</label>
-            <input id="auth-pass" type="password" required autocomplete="current-password" placeholder="••••••••••••"
+            <input id="auth-pass" type="password" required autocomplete="current-password"
+              placeholder="••••••••••••"
               class="w-full px-3.5 py-2.5 bg-[#0b0d10] border border-zinc-800 rounded-xl text-sm text-white focus:outline-none focus:border-[#d5001c] transition" />
           </div>
 
           <div id="auth-confirm-group" class="hidden">
             <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Confirmar Contraseña</label>
-            <input id="auth-pass-confirm" type="password" autocomplete="new-password" placeholder="Repite tu contraseña"
+            <input id="auth-pass-confirm" type="password" autocomplete="new-password"
+              placeholder="Repite tu contraseña"
               class="w-full px-3.5 py-2.5 bg-[#0b0d10] border border-zinc-800 rounded-xl text-sm text-white focus:outline-none focus:border-[#d5001c] transition" />
           </div>
 
@@ -76,6 +95,7 @@
           </button>
         </div>
 
+        <!-- Panel de recuperación con número de contrato -->
         <div id="reset-panel" class="hidden mt-4 p-4 bg-zinc-900/90 border border-zinc-800 rounded-xl space-y-3">
           <p class="text-xs text-zinc-300">Para restablecer tu clave local, ingresa el <strong>Número de Contrato</strong> del PDF:</p>
           <input id="reset-contract-input" type="text" placeholder="Ej. 00030323"
@@ -89,8 +109,9 @@
     </div>
   </div>
 
-  <!-- DASHBOARD PRINCIPAL -->
+  <!-- ==================== DASHBOARD PRINCIPAL ==================== -->
   <div id="dashboard-screen" class="hidden pb-16">
+    <!-- Top Header -->
     <header class="sticky top-0 z-30 bg-[#0e1116]/95 backdrop-blur-md border-b border-zinc-800/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div class="flex items-center gap-3.5">
@@ -128,8 +149,10 @@
     </header>
 
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
-      <div class="bg-[#13161c] border border-zinc-800/90 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="space-y-2 flex-1">
+
+      <!-- Progreso General del Plan -->
+      <div class="bg-[#13161c] border border-zinc-800/90 rounded-2xl p-4 sm:p-5">
+        <div class="space-y-2.5 w-full">
           <div class="flex items-center justify-between text-xs">
             <span class="font-semibold uppercase tracking-wider text-zinc-400">Progreso General del Plan</span>
             <span id="progress-label" class="font-mono-num font-bold text-white">0 / 84 cuotas (0.0%)</span>
@@ -140,7 +163,7 @@
         </div>
       </div>
 
-      <!-- KPIs -->
+      <!-- 4 KPIs Principales -->
       <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <div class="bg-[#13161c] border border-zinc-800/90 rounded-2xl p-5 relative overflow-hidden">
           <div class="absolute top-0 left-0 w-1 h-full bg-[#d5001c]"></div>
@@ -171,8 +194,9 @@
         </div>
       </div>
 
-      <!-- GRÁFICAS -->
+      <!-- ==================== SECCIÓN DE GRÁFICAS DE DASHBOARD ==================== -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Gráfica 1: Curva Dual Evolución Saldo vs Pagado -->
         <div class="lg:col-span-8 bg-[#13161c] border border-zinc-800/90 rounded-2xl p-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
             <div>
@@ -183,42 +207,57 @@
               Última cuota pagada: #0
             </span>
           </div>
-          <div class="h-72"><canvas id="evolutionChart"></canvas></div>
+          <div class="h-72">
+            <canvas id="evolutionChart"></canvas>
+          </div>
         </div>
 
+        <!-- Gráfica 2: Dona de Composición -->
         <div class="lg:col-span-4 bg-[#13161c] border border-zinc-800/90 rounded-2xl p-5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-1">
               <h2 class="text-sm font-bold text-white">Composición Financiera</h2>
               <div class="flex bg-zinc-900 p-0.5 rounded-lg border border-zinc-800 text-[11px]">
-                <button id="donut-mode-pending" onclick="setDonutMode('pending')" class="px-2 py-1 rounded-md bg-[#d5001c] text-white font-semibold cursor-pointer">Pendiente</button>
-                <button id="donut-mode-total" onclick="setDonutMode('total')" class="px-2 py-1 rounded-md text-zinc-400 hover:text-white cursor-pointer">Total Plan</button>
+                <button id="donut-mode-pending" onclick="setDonutMode('pending')" class="px-2 py-1 rounded-md bg-[#d5001c] text-white font-semibold cursor-pointer">
+                  Pendiente
+                </button>
+                <button id="donut-mode-total" onclick="setDonutMode('total')" class="px-2 py-1 rounded-md text-zinc-400 hover:text-white cursor-pointer">
+                  Total Plan
+                </button>
               </div>
             </div>
             <p id="donut-subtitle" class="text-xs text-zinc-400 mb-3">Desglose de lo que falta por pagar</p>
           </div>
-          <div class="h-56 relative flex items-center justify-center"><canvas id="compositionChart"></canvas></div>
+          <div class="h-56 relative flex items-center justify-center">
+            <canvas id="compositionChart"></canvas>
+          </div>
           <div id="donut-legend-stats" class="grid grid-cols-3 gap-2 pt-3 mt-2 border-t border-zinc-800/80 text-center text-[11px]"></div>
         </div>
 
+        <!-- Gráfica 3: Comparativa Anual Apilada -->
         <div class="lg:col-span-6 bg-[#13161c] border border-zinc-800/90 rounded-2xl p-5">
           <div class="mb-4">
             <h2 class="text-sm font-bold text-white">Desembolso Anual por Rubro (2025 – 2032)</h2>
             <p class="text-xs text-zinc-400">Distribución anual entre Capital amortizado, Intereses y Seguro de vida</p>
           </div>
-          <div class="h-64"><canvas id="annualChart"></canvas></div>
+          <div class="h-64">
+            <canvas id="annualChart"></canvas>
+          </div>
         </div>
 
+        <!-- Gráfica 4: Curva Cruzada Eficiencia Interés vs Capital -->
         <div class="lg:col-span-6 bg-[#13161c] border border-zinc-800/90 rounded-2xl p-5">
           <div class="mb-4">
             <h2 class="text-sm font-bold text-white">Curva de Eficiencia: % Interés vs. % Capital por Cuota</h2>
             <p class="text-xs text-zinc-400">Punto de cruce donde el abono a capital supera al pago de intereses (Cuota #58)</p>
           </div>
-          <div class="h-64"><canvas id="efficiencyChart"></canvas></div>
+          <div class="h-64">
+            <canvas id="efficiencyChart"></canvas>
+          </div>
         </div>
       </div>
 
-      <!-- Simulador -->
+      <!-- Simulador de Abono Extraordinario a Capital -->
       <div class="bg-[#13161c] border border-zinc-800/90 rounded-2xl p-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
@@ -228,7 +267,8 @@
           <div class="flex flex-wrap items-center gap-3">
             <div class="relative">
               <span class="absolute left-3 top-2 text-xs text-zinc-400">$</span>
-              <input id="extra-payment-input" type="number" step="500000" min="0" placeholder="Ej. 5000000" oninput="updateSimulator()"
+              <input id="extra-payment-input" type="number" step="500000" min="0" placeholder="Ej. 5000000"
+                oninput="updateSimulator()"
                 class="pl-7 pr-3 py-1.5 w-48 bg-[#0b0d10] border border-zinc-700 rounded-lg text-xs font-mono-num text-white focus:outline-none focus:border-[#d5001c]" />
             </div>
             <div class="text-xs bg-zinc-900 border border-zinc-800 px-3.5 py-2 rounded-lg">
@@ -238,24 +278,33 @@
         </div>
       </div>
 
-      <!-- Tabla -->
+      <!-- Tabla Interactiva de 84 Cuotas -->
       <div class="bg-[#13161c] border border-zinc-800/90 rounded-2xl overflow-hidden">
         <div class="p-5 border-b border-zinc-800/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h2 class="text-base font-bold text-white">Tabla de Amortización Interactiva (84 Meses)</h2>
             <p class="text-xs text-zinc-400">Haz clic en cualquier fila o casilla para registrar o desmarcar el pago de esa cuota</p>
           </div>
+
           <div class="flex flex-wrap items-center gap-2">
             <select id="filter-status" onchange="renderTable()" class="px-3 py-1.5 bg-[#0b0d10] border border-zinc-700 rounded-lg text-xs text-zinc-200 focus:outline-none">
               <option value="all">Todas (84)</option>
               <option value="pending">Solo Pendientes</option>
               <option value="paid">Solo Pagadas</option>
             </select>
+
             <select id="filter-year" onchange="renderTable()" class="px-3 py-1.5 bg-[#0b0d10] border border-zinc-700 rounded-lg text-xs text-zinc-200 focus:outline-none">
               <option value="all">Todos los años</option>
-              <option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option>
-              <option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option>
+              <option value="2025">2025</option>
+              <option value="2026">2026</option>
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+              <option value="2029">2029</option>
+              <option value="2030">2030</option>
+              <option value="2031">2031</option>
+              <option value="2032">2032</option>
             </select>
+
             <input id="search-input" type="text" oninput="renderTable()" placeholder="Buscar cuota o fecha..."
               class="px-3 py-1.5 bg-[#0b0d10] border border-zinc-700 rounded-lg text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#d5001c]" />
           </div>
@@ -282,22 +331,41 @@
       </div>
 
       <footer class="text-center text-[11px] text-zinc-500 pt-2">
-        PORSCHE MOVILIDAD COLOMBIA S.A.S. · Carrera 7 No. 155C - 20 North Point Torre E, Oficina 4106, Bogotá · Contrato 00030323.
+        PORSCHE MOVILIDAD COLOMBIA S.A.S. · Carrera 7 No. 155C - 20 North Point Torre E, Oficina 4106, Bogotá · Plan sujeto a variaciones de IBR según contrato 00030323.
       </footer>
     </main>
   </div>
 
   <script>
-    const RAW_SCHEDULE = [[1,"31/12/2025",1345890,54000,1291890,943514,348376,59651624],[2,"31/01/2026",1345890,54000,1291890,943183,348707,59302917],[3,"28/02/2026",1345890,54000,1291890,950422,341468,58961449],[4,"31/03/2026",1345890,54000,1291890,974323,317567,58643882],[5,"30/04/2026",1345890,54000,1291890,1004746,287144,58356738],[6,"31/05/2026",1345890,54000,1291890,999625,292265,58064473],[7,"30/06/2026",1345890,54000,1291890,995261,296629,57767844],[8,"31/07/2026",1345890,54000,1291890,1017420,274470,57493374],[9,"31/08/2026",1345890,54000,1291890,1012507,279383,57213991],[10,"30/09/2026",1345890,54000,1291890,1009239,282651,56931340],[11,"31/10/2026",1345890,54000,1291890,1004253,287637,56643703],[12,"30/11/2026",1345890,54000,1291890,999179,292711,56350992],[13,"31/12/2026",1345890,54000,1291890,994016,297874,56053118],[14,"31/01/2027",1345890,54000,1291890,988761,303129,55749989],[15,"28/02/2027",1345890,54000,1291890,983414,308476,55441513],[16,"31/03/2027",1345890,54000,1291890,977973,313917,55127596],[17,"30/04/2027",1345890,54000,1291890,972435,319455,54808141],[18,"31/05/2027",1345890,54000,1291890,966800,325090,54483051],[19,"30/06/2027",1345890,54000,1291890,961066,330824,54152227],[20,"31/07/2027",1345890,54000,1291890,955230,336660,53815567],[21,"31/08/2027",1345890,54000,1291890,949291,342599,53472968],[22,"30/09/2027",1345890,54000,1291890,943248,348642,53124326],[23,"31/10/2027",1345890,54000,1291890,937098,354792,52769534],[24,"30/11/2027",1345890,54000,1291890,930840,361050,52408484],[25,"31/12/2027",1345890,54000,1291890,924471,367419,52041065],[26,"31/01/2028",1345890,54000,1291890,917990,373900,51667165],[27,"29/02/2028",1345890,54000,1291890,911394,380496,51286669],[28,"31/03/2028",1345890,54000,1291890,904682,387208,50899461],[29,"30/04/2028",1345890,54000,1291890,897852,394038,50505423],[30,"31/05/2028",1345890,54000,1291890,890901,400989,50104434],[31,"30/06/2028",1345890,54000,1291890,883828,408062,49696372],[32,"31/07/2028",1345890,54000,1291890,876630,415260,49281112],[33,"31/08/2028",1345890,54000,1291890,869305,422585,48858527],[34,"30/09/2028",1345890,54000,1291890,861851,430039,48428488],[35,"31/10/2028",1345890,54000,1291890,854265,437625,47990863],[36,"30/11/2028",1345890,54000,1291890,846545,445345,47545518],[37,"31/12/2028",1345890,54000,1291890,838690,453200,47092318],[38,"31/01/2029",1345890,54000,1291890,830695,461195,46631123],[39,"28/02/2029",1345890,54000,1291890,822560,469330,46161793],[40,"31/03/2029",1345890,54000,1291890,814281,477609,45684184],[41,"30/04/2029",1345890,54000,1291890,805856,486034,45198150],[42,"31/05/2029",1345890,54000,1291890,797283,494607,44703543],[43,"30/06/2029",1345890,54000,1291890,788558,503332,44200211],[44,"31/07/2029",1345890,54000,1291890,779679,512211,43688000],[45,"31/08/2029",1345890,54000,1291890,770644,521246,43166754],[46,"30/09/2029",1345890,54000,1291890,761449,530441,42636313],[47,"31/10/2029",1345890,54000,1291890,752093,539797,42096516],[48,"30/11/2029",1345890,54000,1291890,742571,549319,41547197],[49,"31/12/2029",1345890,54000,1291890,732881,559009,40988188],[50,"31/01/2030",1345890,54000,1291890,723020,568870,40419318],[51,"28/02/2030",1345890,54000,1291890,712985,578905,39840413],[52,"31/03/2030",1345890,54000,1291890,702774,589116,39251297],[53,"30/04/2030",1345890,54000,1291890,692382,599508,38651789],[54,"31/05/2030",1345890,54000,1291890,681807,610083,38041706],[55,"30/06/2030",1345890,54000,1291890,671045,620845,37420861],[56,"31/07/2030",1345890,54000,1291890,660093,631797,36789064],[57,"31/08/2030",1345890,54000,1291890,648949,642941,36146123],[58,"30/09/2030",1345890,54000,1291890,637607,654283,35491840],[59,"31/10/2030",1345890,54000,1291890,626066,665824,34826016],[60,"30/11/2030",1345890,54000,1291890,614321,677569,34148447],[61,"31/12/2030",1345890,54000,1291890,602369,689521,33458926],[62,"31/01/2031",1345890,54000,1291890,590206,701684,32757242],[63,"28/02/2031",1345890,54000,1291890,577829,714061,32043181],[64,"31/03/2031",1345890,54000,1291890,565233,726657,31316524],[65,"30/04/2031",1345890,54000,1291890,552415,739475,30577049],[66,"31/05/2031",1345890,54000,1291890,539371,752519,29824530],[67,"30/06/2031",1345890,54000,1291890,526096,765794,29058736],[68,"31/07/2031",1345890,54000,1291890,512588,779302,28279434],[69,"31/08/2031",1345890,54000,1291890,498841,793049,27486385],[70,"30/09/2031",1345890,54000,1291890,484852,807038,26679347],[71,"31/10/2031",1345890,54000,1291890,470616,821274,25858073],[72,"30/11/2031",1345890,54000,1291890,456129,835761,25022312],[73,"31/12/2031",1345890,54000,1291890,441387,850503,24171809],[74,"31/01/2032",1345890,54000,1291890,426384,865506,23306303],[75,"29/02/2032",1345890,54000,1291890,411117,880773,22425530],[76,"31/03/2032",1345890,54000,1291890,395580,896310,21529220],[77,"30/04/2032",1345890,54000,1291890,379769,912121,20617099],[78,"31/05/2032",1345890,54000,1291890,363680,928210,19688889],[79,"30/06/2032",1345890,54000,1291890,347306,944584,18744305],[80,"31/07/2032",1345890,54000,1291890,330644,961246,17783059],[81,"31/08/2032",1345890,54000,1291890,313688,978202,16804857],[82,"30/09/2032",1345890,54000,1291890,296433,995457,15809400],[83,"31/10/2032",1345890,54000,1291890,278873,1013017,14796383],[84,"30/11/2032",15111387,54000,15057387,261004,14796383,0]];
-    const SCHEDULE = RAW_SCHEDULE.map(r => ({ mes: r[0], fecha: r[1], year: r[1].split('/')[2], cuotaTotal: r[2], seguroVida: r[3], cuotaFinanciacion: r[4], intereses: r[5], capital: r[6], saldo: r[7] }));
+    // ==================== DATOS EXACTOS DEL CONTRATO 00030323 ====================
+    const RAW_SCHEDULE = [[1, "31/12/2025", 1345890, 54000, 1291890, 943514, 348376, 59651624], [2, "31/01/2026", 1345890, 54000, 1291890, 943183, 348707, 59302917], [3, "28/02/2026", 1345890, 54000, 1291890, 950422, 341468, 58961449], [4, "31/03/2026", 1345890, 54000, 1291890, 974323, 317567, 58643882], [5, "30/04/2026", 1345890, 54000, 1291890, 1004746, 287144, 58356738], [6, "31/05/2026", 1345890, 54000, 1291890, 999625, 292265, 58064473], [7, "30/06/2026", 1345890, 54000, 1291890, 995261, 296629, 57767844], [8, "31/07/2026", 1345890, 54000, 1291890, 1017420, 274470, 57493374], [9, "31/08/2026", 1345890, 54000, 1291890, 1012507, 279383, 57213991], [10, "30/09/2026", 1345890, 54000, 1291890, 1009239, 282651, 56931340], [11, "31/10/2026", 1345890, 54000, 1291890, 1004253, 287637, 56643703], [12, "30/11/2026", 1345890, 54000, 1291890, 999179, 292711, 56350992], [13, "31/12/2026", 1345890, 54000, 1291890, 994016, 297874, 56053118], [14, "31/01/2027", 1345890, 54000, 1291890, 988761, 303129, 55749989], [15, "28/02/2027", 1345890, 54000, 1291890, 983414, 308476, 55441513], [16, "31/03/2027", 1345890, 54000, 1291890, 977973, 313917, 55127596], [17, "30/04/2027", 1345890, 54000, 1291890, 972435, 319455, 54808141], [18, "31/05/2027", 1345890, 54000, 1291890, 966800, 325090, 54483051], [19, "30/06/2027", 1345890, 54000, 1291890, 961066, 330824, 54152227], [20, "31/07/2027", 1345890, 54000, 1291890, 955230, 336660, 53815567], [21, "31/08/2027", 1345890, 54000, 1291890, 949291, 342599, 53472968], [22, "30/09/2027", 1345890, 54000, 1291890, 943248, 348642, 53124326], [23, "31/10/2027", 1345890, 54000, 1291890, 937098, 354792, 52769534], [24, "30/11/2027", 1345890, 54000, 1291890, 930840, 361050, 52408484], [25, "31/12/2027", 1345890, 54000, 1291890, 924471, 367419, 52041065], [26, "31/01/2028", 1345890, 54000, 1291890, 917990, 373900, 51667165], [27, "29/02/2028", 1345890, 54000, 1291890, 911394, 380496, 51286669], [28, "31/03/2028", 1345890, 54000, 1291890, 904682, 387208, 50899461], [29, "30/04/2028", 1345890, 54000, 1291890, 897852, 394038, 50505423], [30, "31/05/2028", 1345890, 54000, 1291890, 890901, 400989, 50104434], [31, "30/06/2028", 1345890, 54000, 1291890, 883828, 408062, 49696372], [32, "31/07/2028", 1345890, 54000, 1291890, 876630, 415260, 49281112], [33, "31/08/2028", 1345890, 54000, 1291890, 869305, 422585, 48858527], [34, "30/09/2028", 1345890, 54000, 1291890, 861851, 430039, 48428488], [35, "31/10/2028", 1345890, 54000, 1291890, 854265, 437625, 47990863], [36, "30/11/2028", 1345890, 54000, 1291890, 846545, 445345, 47545518], [37, "31/12/2028", 1345890, 54000, 1291890, 838690, 453200, 47092318], [38, "31/01/2029", 1345890, 54000, 1291890, 830695, 461195, 46631123], [39, "28/02/2029", 1345890, 54000, 1291890, 822560, 469330, 46161793], [40, "31/03/2029", 1345890, 54000, 1291890, 814281, 477609, 45684184], [41, "30/04/2029", 1345890, 54000, 1291890, 805856, 486034, 45198150], [42, "31/05/2029", 1345890, 54000, 1291890, 797283, 494607, 44703543], [43, "30/06/2029", 1345890, 54000, 1291890, 788558, 503332, 44200211], [44, "31/07/2029", 1345890, 54000, 1291890, 779679, 512211, 43688000], [45, "31/08/2029", 1345890, 54000, 1291890, 770644, 521246, 43166754], [46, "30/09/2029", 1345890, 54000, 1291890, 761449, 530441, 42636313], [47, "31/10/2029", 1345890, 54000, 1291890, 752093, 539797, 42096516], [48, "30/11/2029", 1345890, 54000, 1291890, 742571, 549319, 41547197], [49, "31/12/2029", 1345890, 54000, 1291890, 732881, 559009, 40988188], [50, "31/01/2030", 1345890, 54000, 1291890, 723020, 568870, 40419318], [51, "28/02/2030", 1345890, 54000, 1291890, 712985, 578905, 39840413], [52, "31/03/2030", 1345890, 54000, 1291890, 702774, 589116, 39251297], [53, "30/04/2030", 1345890, 54000, 1291890, 692382, 599508, 38651789], [54, "31/05/2030", 1345890, 54000, 1291890, 681807, 610083, 38041706], [55, "30/06/2030", 1345890, 54000, 1291890, 671045, 620845, 37420861], [56, "31/07/2030", 1345890, 54000, 1291890, 660093, 631797, 36789064], [57, "31/08/2030", 1345890, 54000, 1291890, 648949, 642941, 36146123], [58, "30/09/2030", 1345890, 54000, 1291890, 637607, 654283, 35491840], [59, "31/10/2030", 1345890, 54000, 1291890, 626066, 665824, 34826016], [60, "30/11/2030", 1345890, 54000, 1291890, 614321, 677569, 34148447], [61, "31/12/2030", 1345890, 54000, 1291890, 602369, 689521, 33458926], [62, "31/01/2031", 1345890, 54000, 1291890, 590206, 701684, 32757242], [63, "28/02/2031", 1345890, 54000, 1291890, 577829, 714061, 32043181], [64, "31/03/2031", 1345890, 54000, 1291890, 565233, 726657, 31316524], [65, "30/04/2031", 1345890, 54000, 1291890, 552415, 739475, 30577049], [66, "31/05/2031", 1345890, 54000, 1291890, 539371, 752519, 29824530], [67, "30/06/2031", 1345890, 54000, 1291890, 526096, 765794, 29058736], [68, "31/07/2031", 1345890, 54000, 1291890, 512588, 779302, 28279434], [69, "31/08/2031", 1345890, 54000, 1291890, 498841, 793049, 27486385], [70, "30/09/2031", 1345890, 54000, 1291890, 484852, 807038, 26679347], [71, "31/10/2031", 1345890, 54000, 1291890, 470616, 821274, 25858073], [72, "30/11/2031", 1345890, 54000, 1291890, 456129, 835761, 25022312], [73, "31/12/2031", 1345890, 54000, 1291890, 441387, 850503, 24171809], [74, "31/01/2032", 1345890, 54000, 1291890, 426384, 865506, 23306303], [75, "29/02/2032", 1345890, 54000, 1291890, 411117, 880773, 22425530], [76, "31/03/2032", 1345890, 54000, 1291890, 395580, 896310, 21529220], [77, "30/04/2032", 1345890, 54000, 1291890, 379769, 912121, 20617099], [78, "31/05/2032", 1345890, 54000, 1291890, 363680, 928210, 19688889], [79, "30/06/2032", 1345890, 54000, 1291890, 347306, 944584, 18744305], [80, "31/07/2032", 1345890, 54000, 1291890, 330644, 961246, 17783059], [81, "31/08/2032", 1345890, 54000, 1291890, 313688, 978202, 16804857], [82, "30/09/2032", 1345890, 54000, 1291890, 296433, 995457, 15809400], [83, "31/10/2032", 1345890, 54000, 1291890, 278873, 1013017, 14796383], [84, "30/11/2032", 15111387, 54000, 15057387, 261004, 14796383, 0]];
+    const SCHEDULE = RAW_SCHEDULE.map(r => ({
+      mes: r[0],
+      fecha: r[1],
+      year: r[1].split('/')[2],
+      cuotaTotal: r[2],
+      seguroVida: r[3],
+      cuotaFinanciacion: r[4],
+      intereses: r[5],
+      capital: r[6],
+      saldo: r[7]
+    }));
+
     const CONTRACT_NUMBER = "00030323";
     const DEFAULT_USER = "alejo1985-stack";
-    const STORAGE_KEYS = { PAID: "porsche_00030323_paid_v1", AUTH_HASH: "porsche_00030323_auth_hash_v1", AUTH_USER: "porsche_00030323_auth_user_v1", SESSION: "porsche_00030323_session_active" };
+
+    const STORAGE_KEYS = {
+      PAID: "porsche_00030323_paid_v1",
+      AUTH_HASH: "porsche_00030323_auth_hash_v1",
+      AUTH_USER: "porsche_00030323_auth_user_v1",
+      SESSION: "porsche_00030323_session_active"
+    };
+
     let paidSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.PAID) || "[]"));
     let donutMode = "pending";
     let charts = {};
-    let isSetupMode = false;
 
+    // ==================== UTILIDADES DE FORMATO Y CRIPTOGRAFÍA ====================
     const fmtCOP = (val) => "$" + Math.round(val).toLocaleString("es-CO");
 
     async function sha256(text) {
@@ -306,44 +374,78 @@
       return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
 
+    // ==================== AUTENTICACIÓN PRIVADA ====================
+    let isSetupMode = false;
+
     function initAuthUI() {
       const savedHash = localStorage.getItem(STORAGE_KEYS.AUTH_HASH);
       const savedUser = localStorage.getItem(STORAGE_KEYS.AUTH_USER) || DEFAULT_USER;
-      if (sessionStorage.getItem(STORAGE_KEYS.SESSION) === "true" && savedHash) { showDashboard(); return; }
+      const isLoggedIn = sessionStorage.getItem(STORAGE_KEYS.SESSION) === "true";
+
+      if (isLoggedIn && savedHash) {
+        showDashboard();
+        return;
+      }
+
       document.getElementById("auth-screen").classList.remove("hidden");
       document.getElementById("dashboard-screen").classList.add("hidden");
       document.getElementById("auth-user").value = savedUser;
+
       setSetupMode(!savedHash);
     }
 
     function setSetupMode(enable) {
       isSetupMode = enable;
-      document.getElementById("auth-subtitle").textContent = enable
-        ? "Configuración inicial: crea tu contraseña maestra personal para proteger el acceso a tu plan."
-        : "Ingresa tus credenciales personales para administrar las cuotas del contrato 00030323.";
-      document.getElementById("auth-pass-label").textContent = enable ? "Nueva Contraseña Maestra" : "Contraseña Maestra";
-      document.getElementById("auth-confirm-group").classList.toggle("hidden", !enable);
-      document.getElementById("auth-submit-btn").textContent = enable ? "Guardar Clave y Entrar" : "Ingresar al Panel";
+      const subtitle = document.getElementById("auth-subtitle");
+      const passLabel = document.getElementById("auth-pass-label");
+      const confirmGroup = document.getElementById("auth-confirm-group");
+      const submitBtn = document.getElementById("auth-submit-btn");
+
+      if (enable) {
+        subtitle.textContent = "Configuración inicial: crea tu contraseña maestra personal para proteger el acceso a tu plan en este navegador.";
+        passLabel.textContent = "Nueva Contraseña Maestra";
+        confirmGroup.classList.remove("hidden");
+        submitBtn.textContent = "Guardar Clave y Entrar";
+      } else {
+        subtitle.textContent = "Ingresa tus credenciales personales para consultar y administrar las cuotas del contrato 00030323.";
+        passLabel.textContent = "Contraseña Maestra";
+        confirmGroup.classList.add("hidden");
+        submitBtn.textContent = "Ingresar al Panel";
+      }
     }
 
     document.getElementById("auth-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const errBox = document.getElementById("auth-error");
       errBox.classList.add("hidden");
+
       const user = document.getElementById("auth-user").value.trim();
       const pass = document.getElementById("auth-pass").value;
-      if (!user || pass.length < 4) { errBox.textContent = "El usuario es obligatorio y la contraseña debe tener al menos 4 caracteres."; errBox.classList.remove("hidden"); return; }
+
+      if (!user || pass.length < 4) {
+        errBox.textContent = "El usuario es obligatorio y la contraseña debe tener al menos 4 caracteres.";
+        errBox.classList.remove("hidden");
+        return;
+      }
 
       if (isSetupMode) {
-        if (pass !== document.getElementById("auth-pass-confirm").value) { errBox.textContent = "Las contraseñas no coinciden."; errBox.classList.remove("hidden"); return; }
+        const confirmPass = document.getElementById("auth-pass-confirm").value;
+        if (pass !== confirmPass) {
+          errBox.textContent = "Las contraseñas no coinciden. Verifica e intenta de nuevo.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        const hash = await sha256(user.toLowerCase() + ":" + pass);
         localStorage.setItem(STORAGE_KEYS.AUTH_USER, user);
-        localStorage.setItem(STORAGE_KEYS.AUTH_HASH, await sha256(user.toLowerCase() + ":" + pass));
+        localStorage.setItem(STORAGE_KEYS.AUTH_HASH, hash);
         sessionStorage.setItem(STORAGE_KEYS.SESSION, "true");
         showDashboard();
       } else {
         const savedUser = (localStorage.getItem(STORAGE_KEYS.AUTH_USER) || DEFAULT_USER).toLowerCase();
+        const savedHash = localStorage.getItem(STORAGE_KEYS.AUTH_HASH);
         const inputHash = await sha256(user.toLowerCase() + ":" + pass);
-        if (user.toLowerCase() === savedUser && inputHash === localStorage.getItem(STORAGE_KEYS.AUTH_HASH)) {
+
+        if (user.toLowerCase() === savedUser && inputHash === savedHash) {
           sessionStorage.setItem(STORAGE_KEYS.SESSION, "true");
           showDashboard();
         } else {
@@ -353,10 +455,14 @@
       }
     });
 
-    document.getElementById("toggle-reset-btn").addEventListener("click", () => document.getElementById("reset-panel").classList.toggle("hidden"));
+    document.getElementById("toggle-reset-btn").addEventListener("click", () => {
+      document.getElementById("reset-panel").classList.toggle("hidden");
+    });
+
     document.getElementById("confirm-reset-btn").addEventListener("click", () => {
+      const val = document.getElementById("reset-contract-input").value.trim();
       const errBox = document.getElementById("auth-error");
-      if (document.getElementById("reset-contract-input").value.trim() === CONTRACT_NUMBER) {
+      if (val === CONTRACT_NUMBER) {
         localStorage.removeItem(STORAGE_KEYS.AUTH_HASH);
         document.getElementById("reset-panel").classList.add("hidden");
         document.getElementById("auth-pass").value = "";
@@ -364,46 +470,110 @@
         errBox.classList.add("hidden");
         setSetupMode(true);
       } else {
-        errBox.textContent = "Número de contrato incorrecto.";
+        errBox.textContent = "Número de contrato incorrecto. Verifica el PDF de Porsche Movilidad.";
         errBox.classList.remove("hidden");
       }
     });
 
-    function logout() { sessionStorage.removeItem(STORAGE_KEYS.SESSION); document.getElementById("auth-pass").value = ""; initAuthUI(); }
-    function openChangePassword() { sessionStorage.removeItem(STORAGE_KEYS.SESSION); document.getElementById("auth-screen").classList.remove("hidden"); document.getElementById("dashboard-screen").classList.add("hidden"); document.getElementById("auth-pass").value = ""; document.getElementById("auth-pass-confirm").value = ""; setSetupMode(true); }
-    function showDashboard() { document.getElementById("auth-screen").classList.add("hidden"); document.getElementById("dashboard-screen").classList.remove("hidden"); initCharts(); refreshAll(); }
+    function logout() {
+      sessionStorage.removeItem(STORAGE_KEYS.SESSION);
+      document.getElementById("auth-pass").value = "";
+      initAuthUI();
+    }
 
-    function savePaid() { localStorage.setItem(STORAGE_KEYS.PAID, JSON.stringify([...paidSet])); }
-    function toggleCuota(mes) { paidSet.has(mes) ? paidSet.delete(mes) : paidSet.add(mes); savePaid(); refreshAll(); }
-    function markUpTo(targetMes) { paidSet.clear(); for (let i = 1; i <= targetMes; i++) paidSet.add(i); savePaid(); refreshAll(); }
+    function openChangePassword() {
+      sessionStorage.removeItem(STORAGE_KEYS.SESSION);
+      document.getElementById("auth-screen").classList.remove("hidden");
+      document.getElementById("dashboard-screen").classList.add("hidden");
+      document.getElementById("auth-pass").value = "";
+      document.getElementById("auth-pass-confirm").value = "";
+      setSetupMode(true);
+    }
+
+    function showDashboard() {
+      document.getElementById("auth-screen").classList.add("hidden");
+      document.getElementById("dashboard-screen").classList.remove("hidden");
+      initCharts();
+      refreshAll();
+    }
+
+    // ==================== LÓGICA DE CONTROL DE PAGOS ====================
+    function savePaid() {
+      localStorage.setItem(STORAGE_KEYS.PAID, JSON.stringify([...paidSet]));
+    }
+
+    function toggleCuota(mes) {
+      if (paidSet.has(mes)) {
+        paidSet.delete(mes);
+      } else {
+        paidSet.add(mes);
+      }
+      savePaid();
+      refreshAll();
+    }
 
     function getMetrics() {
-      let paidTotal = 0, paidCapital = 0, paidInterest = 0, paidInsurance = 0;
-      let pendingTotal = 0, pendingCapital = 0, pendingInterest = 0, pendingInsurance = 0;
-      let nextInstallment = null, highestPaidMes = 0;
+      let paidTotal = 0;
+      let paidCapital = 0;
+      let paidInterest = 0;
+      let paidInsurance = 0;
+
+      let pendingTotal = 0;
+      let pendingCapital = 0;
+      let pendingInterest = 0;
+      let pendingInsurance = 0;
+
+      let nextInstallment = null;
+      let highestPaidMes = 0;
+
       SCHEDULE.forEach(item => {
         if (paidSet.has(item.mes)) {
-          paidTotal += item.cuotaTotal; paidCapital += item.capital; paidInterest += item.intereses; paidInsurance += item.seguroVida;
+          paidTotal += item.cuotaTotal;
+          paidCapital += item.capital;
+          paidInterest += item.intereses;
+          paidInsurance += item.seguroVida;
           if (item.mes > highestPaidMes) highestPaidMes = item.mes;
         } else {
-          pendingTotal += item.cuotaTotal; pendingCapital += item.capital; pendingInterest += item.intereses; pendingInsurance += item.seguroVida;
+          pendingTotal += item.cuotaTotal;
+          pendingCapital += item.capital;
+          pendingInterest += item.intereses;
+          pendingInsurance += item.seguroVida;
           if (!nextInstallment) nextInstallment = item;
         }
       });
-      return { paidCount: paidSet.size, pendingCount: 84 - paidSet.size, paidTotal, paidCapital, paidInterest, paidInsurance, pendingTotal, pendingCapital, pendingInterest, pendingInsurance, nextInstallment, highestPaidMes };
+
+      return {
+        paidCount: paidSet.size,
+        pendingCount: 84 - paidSet.size,
+        paidTotal,
+        paidCapital,
+        paidInterest,
+        paidInsurance,
+        pendingTotal,
+        pendingCapital,
+        pendingInterest,
+        pendingInsurance,
+        nextInstallment,
+        highestPaidMes
+      };
     }
 
     function refreshAll() {
       const m = getMetrics();
       const pct = ((m.paidCount / 84) * 100).toFixed(1);
+
       document.getElementById("progress-label").textContent = `${m.paidCount} / 84 cuotas (${pct}%)`;
       document.getElementById("progress-bar").style.width = `${pct}%`;
+
       document.getElementById("kpi-remaining-total").textContent = fmtCOP(m.pendingTotal);
       document.getElementById("kpi-remaining-sub").textContent = `${m.pendingCount} cuotas pendientes por cubrir`;
+
       document.getElementById("kpi-capital-balance").textContent = fmtCOP(m.pendingCapital);
       document.getElementById("kpi-capital-sub").textContent = `Amortizado: ${fmtCOP(m.paidCapital)}`;
+
       document.getElementById("kpi-paid-total").textContent = fmtCOP(m.paidTotal);
       document.getElementById("kpi-paid-sub").textContent = `Int: ${fmtCOP(m.paidInterest)} · Seg: ${fmtCOP(m.paidInsurance)}`;
+
       if (m.nextInstallment) {
         document.getElementById("kpi-next-date").textContent = m.nextInstallment.fecha;
         document.getElementById("kpi-next-amount").textContent = `Cuota #${m.nextInstallment.mes} · ${fmtCOP(m.nextInstallment.cuotaTotal)}`;
@@ -411,7 +581,9 @@
         document.getElementById("kpi-next-date").textContent = "¡Plan Liquidado!";
         document.getElementById("kpi-next-amount").textContent = "0 cuotas pendientes";
       }
+
       document.getElementById("chart-marker-badge").textContent = `Última cuota pagada: #${m.highestPaidMes}`;
+
       updateSimulator();
       updateCharts(m);
       renderTable();
@@ -420,122 +592,318 @@
     function updateSimulator() {
       const m = getMetrics();
       const extra = Number(document.getElementById("extra-payment-input").value) || 0;
-      document.getElementById("sim-new-balance").textContent = fmtCOP(Math.max(0, m.pendingCapital - extra));
+      const newBal = Math.max(0, m.pendingCapital - extra);
+      document.getElementById("sim-new-balance").textContent = fmtCOP(newBal);
     }
 
+    // ==================== RENDERIZADO DE TABLA ====================
     function renderTable() {
       const statusFilter = document.getElementById("filter-status").value;
       const yearFilter = document.getElementById("filter-year").value;
       const query = document.getElementById("search-input").value.trim().toLowerCase();
+
       const tbody = document.getElementById("schedule-tbody");
       tbody.innerHTML = "";
+
       SCHEDULE.forEach(item => {
         const isPaid = paidSet.has(item.mes);
-        if ((statusFilter === "paid" && !isPaid) || (statusFilter === "pending" && isPaid)) return;
+        if (statusFilter === "paid" && !isPaid) return;
+        if (statusFilter === "pending" && isPaid) return;
         if (yearFilter !== "all" && item.year !== yearFilter) return;
         if (query && !String(item.mes).includes(query) && !item.fecha.toLowerCase().includes(query)) return;
+
         const isResidual = item.mes === 84;
         const tr = document.createElement("tr");
         tr.onclick = () => toggleCuota(item.mes);
-        tr.className = `cursor-pointer transition ${isPaid ? "bg-emerald-950/20 hover:bg-emerald-950/35 text-zinc-400" : isResidual ? "bg-amber-950/25 hover:bg-amber-950/40 text-amber-100" : "hover:bg-zinc-800/50 text-zinc-200"}`;
+        tr.className = `cursor-pointer transition ${
+          isPaid
+            ? "bg-emerald-950/20 hover:bg-emerald-950/35 text-zinc-400"
+            : isResidual
+              ? "bg-amber-950/25 hover:bg-amber-950/40 text-amber-100"
+              : "hover:bg-zinc-800/50 text-zinc-200"
+        }`;
+
         tr.innerHTML = `
-          <td class="py-3 px-4 text-center"><span class="inline-flex items-center justify-center w-6 h-6 rounded-md border text-xs font-bold transition ${isPaid ? "bg-emerald-500 border-emerald-400 text-zinc-950" : "bg-zinc-900 border-zinc-700 text-transparent"}">✓</span></td>
-          <td class="py-3 px-3 font-mono-num font-bold ${isResidual ? 'text-amber-400' : 'text-white'}">#${item.mes} ${isResidual ? '<span class="ml-1 px-1.5 py-0.5 text-[10px] bg-amber-500/20 text-amber-300 rounded">FINAL</span>' : ''}</td>
+          <td class="py-3 px-4 text-center">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-md border text-xs font-bold transition ${
+              isPaid
+                ? "bg-emerald-500 border-emerald-400 text-zinc-950"
+                : "bg-zinc-900 border-zinc-700 text-transparent"
+            }">✓</span>
+          </td>
+          <td class="py-3 px-3 font-mono-num font-bold ${isResidual ? 'text-amber-400' : 'text-white'}">
+            #${item.mes} ${isResidual ? '<span class="ml-1 px-1.5 py-0.5 text-[10px] bg-amber-500/20 text-amber-300 rounded">FINAL</span>' : ''}
+          </td>
           <td class="py-3 px-3 font-mono-num">${item.fecha}</td>
           <td class="py-3 px-3 text-right font-mono-num font-bold ${isPaid ? 'line-through text-zinc-500' : 'text-white'}">${fmtCOP(item.cuotaTotal)}</td>
           <td class="py-3 px-3 text-right font-mono-num text-zinc-400">${fmtCOP(item.seguroVida)}</td>
           <td class="py-3 px-3 text-right font-mono-num">${fmtCOP(item.cuotaFinanciacion)}</td>
           <td class="py-3 px-3 text-right font-mono-num text-rose-400">${fmtCOP(item.intereses)}</td>
           <td class="py-3 px-3 text-right font-mono-num text-emerald-400">${fmtCOP(item.capital)}</td>
-          <td class="py-3 px-4 text-right font-mono-num font-semibold text-zinc-300">${fmtCOP(item.saldo)}</td>`;
+          <td class="py-3 px-4 text-right font-mono-num font-semibold text-zinc-300">${fmtCOP(item.saldo)}</td>
+        `;
         tbody.appendChild(tr);
       });
     }
 
+    // ==================== GRÁFICAS DE DASHBOARD (CHART.JS) ====================
     function setDonutMode(mode) {
       donutMode = mode;
-      document.getElementById("donut-mode-pending").className = mode === "pending" ? "px-2 py-1 rounded-md bg-[#d5001c] text-white font-semibold cursor-pointer" : "px-2 py-1 rounded-md text-zinc-400 hover:text-white cursor-pointer";
-      document.getElementById("donut-mode-total").className = mode === "total" ? "px-2 py-1 rounded-md bg-[#d5001c] text-white font-semibold cursor-pointer" : "px-2 py-1 rounded-md text-zinc-400 hover:text-white cursor-pointer";
-      document.getElementById("donut-subtitle").textContent = mode === "pending" ? "Desglose de lo que falta por pagar" : "Composición total del contrato ($126.82M)";
+      const btnP = document.getElementById("donut-mode-pending");
+      const btnT = document.getElementById("donut-mode-total");
+      const sub = document.getElementById("donut-subtitle");
+
+      if (mode === "pending") {
+        btnP.className = "px-2 py-1 rounded-md bg-[#d5001c] text-white font-semibold cursor-pointer";
+        btnT.className = "px-2 py-1 rounded-md text-zinc-400 hover:text-white cursor-pointer";
+        sub.textContent = "Desglose de lo que falta por pagar";
+      } else {
+        btnT.className = "px-2 py-1 rounded-md bg-[#d5001c] text-white font-semibold cursor-pointer";
+        btnP.className = "px-2 py-1 rounded-md text-zinc-400 hover:text-white cursor-pointer";
+        sub.textContent = "Composición total del contrato ($126.82M)";
+      }
       updateCharts(getMetrics());
     }
 
     function initCharts() {
       if (charts.evolution) return;
+
       Chart.defaults.color = "#9ca3af";
       Chart.defaults.font.family = "'Inter', sans-serif";
 
-      charts.evolution = new Chart(document.getElementById("evolutionChart").getContext("2d"), {
+      // 1. Curva Dual: Saldo vs Pagado Acumulado
+      const ctxEvo = document.getElementById("evolutionChart").getContext("2d");
+      charts.evolution = new Chart(ctxEvo, {
         type: "line",
         data: {
           labels: SCHEDULE.map(s => `C${s.mes}`),
           datasets: [
-            { label: "Saldo Capital Restante", data: SCHEDULE.map(s => s.saldo), borderColor: "#f59e0b", backgroundColor: "rgba(245,158,11,0.12)", fill: true, tension: 0.25, pointRadius: 0, borderWidth: 2.5 },
-            { label: "Desembolso Acumulado Plan", data: SCHEDULE.reduce((acc, s, i) => { acc.push((i > 0 ? acc[i - 1] : 0) + s.cuotaTotal); return acc; }, []), borderColor: "#10b981", backgroundColor: "rgba(16,185,129,0.08)", fill: true, tension: 0.25, pointRadius: 0, borderWidth: 2 }
+            {
+              label: "Saldo Capital Restante",
+              data: SCHEDULE.map(s => s.saldo),
+              borderColor: "#f59e0b",
+              backgroundColor: "rgba(245, 158, 11, 0.12)",
+              fill: true,
+              tension: 0.25,
+              pointRadius: 0,
+              borderWidth: 2.5
+            },
+            {
+              label: "Desembolso Acumulado Plan",
+              data: SCHEDULE.reduce((acc, s, idx) => {
+                acc.push((idx > 0 ? acc[idx - 1] : 0) + s.cuotaTotal);
+                return acc;
+              }, []),
+              borderColor: "#10b981",
+              backgroundColor: "rgba(16, 185, 129, 0.08)",
+              fill: true,
+              tension: 0.25,
+              pointRadius: 0,
+              borderWidth: 2
+            }
           ]
         },
-        options: { responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, plugins: { legend: { position: "top", labels: { boxWidth: 12, usePointStyle: true } }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${fmtCOP(c.parsed.y)}` } } }, scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 12 } }, y: { grid: { color: "rgba(255,255,255,0.05)" }, ticks: { callback: v => "$" + (v / 1e6).toFixed(0) + "M" } } } }
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { position: "top", labels: { boxWidth: 12, usePointStyle: true } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${fmtCOP(ctx.parsed.y)}`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { maxTicksLimit: 12 } },
+            y: {
+              grid: { color: "rgba(255,255,255,0.05)" },
+              ticks: { callback: (v) => "$" + (v / 1000000).toFixed(0) + "M" }
+            }
+          }
+        }
       });
 
-      charts.composition = new Chart(document.getElementById("compositionChart").getContext("2d"), {
+      // 2. Dona de Composición
+      const ctxComp = document.getElementById("compositionChart").getContext("2d");
+      charts.composition = new Chart(ctxComp, {
         type: "doughnut",
-        data: { labels: ["Capital", "Intereses", "Seguro Vida"], datasets: [{ data: [60000000, 62284257, 4536000], backgroundColor: ["#10b981", "#d5001c", "#38bdf8"], borderColor: "#13161c", borderWidth: 3 }] },
-        options: { responsive: true, maintainAspectRatio: false, cutout: "68%", plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => `${c.label}: ${fmtCOP(c.parsed)}` } } } }
+        data: {
+          labels: ["Capital", "Intereses", "Seguro Vida"],
+          datasets: [{
+            data: [60000000, 62284257, 4536000],
+            backgroundColor: ["#10b981", "#d5001c", "#38bdf8"],
+            borderColor: "#13161c",
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "68%",
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.label}: ${fmtCOP(ctx.parsed)}`
+              }
+            }
+          }
+        }
       });
 
+      // 3. Comparativa Anual Apilada (2025 - 2032)
       const years = ["2025", "2026", "2027", "2028", "2029", "2030", "2031", "2032"];
-      charts.annual = new Chart(document.getElementById("annualChart").getContext("2d"), {
+      const annualCap = years.map(y => SCHEDULE.filter(s => s.year === y).reduce((a, b) => a + b.capital, 0));
+      const annualInt = years.map(y => SCHEDULE.filter(s => s.year === y).reduce((a, b) => a + b.intereses, 0));
+      const annualSeg = years.map(y => SCHEDULE.filter(s => s.year === y).reduce((a, b) => a + b.seguroVida, 0));
+
+      const ctxAnnual = document.getElementById("annualChart").getContext("2d");
+      charts.annual = new Chart(ctxAnnual, {
         type: "bar",
         data: {
           labels: years,
           datasets: [
-            { label: "Capital", data: years.map(y => SCHEDULE.filter(s => s.year === y).reduce((a, b) => a + b.capital, 0)), backgroundColor: "#10b981", borderRadius: 4 },
-            { label: "Intereses", data: years.map(y => SCHEDULE.filter(s => s.year === y).reduce((a, b) => a + b.intereses, 0)), backgroundColor: "#d5001c", borderRadius: 4 },
-            { label: "Seguro Vida", data: years.map(y => SCHEDULE.filter(s => s.year === y).reduce((a, b) => a + b.seguroVida, 0)), backgroundColor: "#38bdf8", borderRadius: 4 }
+            { label: "Capital", data: annualCap, backgroundColor: "#10b981", borderRadius: 4 },
+            { label: "Intereses", data: annualInt, backgroundColor: "#d5001c", borderRadius: 4 },
+            { label: "Seguro Vida", data: annualSeg, backgroundColor: "#38bdf8", borderRadius: 4 }
           ]
         },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "top", labels: { boxWidth: 12, usePointStyle: true } }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${fmtCOP(c.parsed.y)}` } } }, scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, grid: { color: "rgba(255,255,255,0.05)" }, ticks: { callback: v => "$" + (v / 1e6).toFixed(0) + "M" } } } }
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "top", labels: { boxWidth: 12, usePointStyle: true } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${fmtCOP(ctx.parsed.y)}`
+              }
+            }
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false } },
+            y: {
+              stacked: true,
+              grid: { color: "rgba(255,255,255,0.05)" },
+              ticks: { callback: (v) => "$" + (v / 1000000).toFixed(0) + "M" }
+            }
+          }
+        }
       });
 
+      // 4. Curva Cruzada % Interés vs % Capital (Cuotas 1 a 83)
       const regular = SCHEDULE.slice(0, 83);
-      charts.efficiency = new Chart(document.getElementById("efficiencyChart").getContext("2d"), {
+      const ctxEff = document.getElementById("efficiencyChart").getContext("2d");
+      charts.efficiency = new Chart(ctxEff, {
         type: "line",
         data: {
           labels: regular.map(s => `C${s.mes}`),
           datasets: [
-            { label: "% Interés", data: regular.map(s => ((s.intereses / s.cuotaTotal) * 100).toFixed(1)), borderColor: "#f43f5e", tension: 0.3, pointRadius: 0, borderWidth: 2.5 },
-            { label: "% Abono Capital", data: regular.map(s => ((s.capital / s.cuotaTotal) * 100).toFixed(1)), borderColor: "#10b981", tension: 0.3, pointRadius: 0, borderWidth: 2.5 }
+            {
+              label: "% Interés",
+              data: regular.map(s => ((s.intereses / s.cuotaTotal) * 100).toFixed(1)),
+              borderColor: "#f43f5e",
+              tension: 0.3,
+              pointRadius: 0,
+              borderWidth: 2.5
+            },
+            {
+              label: "% Abono Capital",
+              data: regular.map(s => ((s.capital / s.cuotaTotal) * 100).toFixed(1)),
+              borderColor: "#10b981",
+              tension: 0.3,
+              pointRadius: 0,
+              borderWidth: 2.5
+            }
           ]
         },
-        options: { responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, plugins: { legend: { position: "top", labels: { boxWidth: 12, usePointStyle: true } }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${c.parsed.y}%` } } }, scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 10 } }, y: { min: 0, max: 85, grid: { color: "rgba(255,255,255,0.05)" }, ticks: { callback: v => v + "%" } } } }
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { position: "top", labels: { boxWidth: 12, usePointStyle: true } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}%`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { maxTicksLimit: 10 } },
+            y: {
+              min: 0,
+              max: 85,
+              grid: { color: "rgba(255,255,255,0.05)" },
+              ticks: { callback: (v) => v + "%" }
+            }
+          }
+        }
       });
     }
 
     function updateCharts(m) {
       if (!charts.composition) return;
-      const values = donutMode === "pending" ? [m.pendingCapital, m.pendingInterest, m.pendingInsurance] : [60000000, 62284257, 4536000];
+
+      const values = donutMode === "pending"
+        ? [m.pendingCapital, m.pendingInterest, m.pendingInsurance]
+        : [60000000, 62284257, 4536000];
+
       charts.composition.data.datasets[0].data = values;
       charts.composition.update();
+
       const sum = values.reduce((a, b) => a + b, 0) || 1;
-      const labels = ["Capital", "Intereses", "Seguro"], colors = ["text-emerald-400", "text-rose-400", "text-sky-400"];
-      document.getElementById("donut-legend-stats").innerHTML = values.map((v, i) => `<div><p class="text-zinc-400">${labels[i]}</p><p class="font-mono-num font-bold ${colors[i]}">${((v / sum) * 100).toFixed(1)}%</p><p class="font-mono-num text-[10px] text-zinc-500">${fmtCOP(v)}</p></div>`).join("");
+      const labels = ["Capital", "Intereses", "Seguro"];
+      const colors = ["text-emerald-400", "text-rose-400", "text-sky-400"];
+
+      document.getElementById("donut-legend-stats").innerHTML = values.map((v, i) => `
+        <div>
+          <p class="text-zinc-400">${labels[i]}</p>
+          <p class="font-mono-num font-bold ${colors[i]}">${((v / sum) * 100).toFixed(1)}%</p>
+          <p class="font-mono-num text-[10px] text-zinc-500">${fmtCOP(v)}</p>
+        </div>
+      `).join("");
     }
 
+    // ==================== EXPORTACIÓN CSV Y RESPALDO JSON ====================
     function exportCSV() {
       const headers = ["Mes", "Vencimiento", "Estado", "Cuota Total", "Seguro Vida", "Cuota Financiacion", "Intereses", "Capital", "Saldo"];
-      const rows = SCHEDULE.map(s => [s.mes, s.fecha, paidSet.has(s.mes) ? "PAGADA" : "PENDIENTE", s.cuotaTotal, s.seguroVida, s.cuotaFinanciacion, s.intereses, s.capital, s.saldo]);
-      downloadBlob([headers, ...rows].map(r => r.join(",")).join("\n"), "control_pagos_porsche_00030323.csv", "text/csv;charset=utf-8;");
+      const rows = SCHEDULE.map(s => [
+        s.mes,
+        s.fecha,
+        paidSet.has(s.mes) ? "PAGADA" : "PENDIENTE",
+        s.cuotaTotal,
+        s.seguroVida,
+        s.cuotaFinanciacion,
+        s.intereses,
+        s.capital,
+        s.saldo
+      ]);
+      const csv = [headers, ...rows].map(r => r.join(",")).join("\n");
+      downloadBlob(csv, "control_pagos_porsche_00030323.csv", "text/csv;charset=utf-8;");
     }
 
     function exportBackupJSON() {
-      downloadBlob(JSON.stringify({ contrato: CONTRACT_NUMBER, exportado: new Date().toISOString(), cuotasPagadas: [...paidSet].sort((a, b) => a - b) }, null, 2), "respaldo_porsche_00030323.json", "application/json");
+      const payload = {
+        contrato: CONTRACT_NUMBER,
+        exportado: new Date().toISOString(),
+        cuotasPagadas: [...paidSet].sort((a, b) => a - b)
+      };
+      downloadBlob(JSON.stringify(payload, null, 2), "respaldo_porsche_00030323.json", "application/json");
     }
 
     function downloadBlob(content, filename, type) {
-      const url = URL.createObjectURL(new Blob([content], { type }));
-      const a = document.createElement("a"); a.href = url; a.download = filename; a.click(); URL.revokeObjectURL(url);
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
+    // Iniciar app
     initAuthUI();
   </script>
 </body>
