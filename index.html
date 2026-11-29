@@ -35,296 +35,218 @@
     }
   </style>
 </head>
-<body class="min-h-screen selection:bg-slate-800 selection:text-white antialiased">
+<body class="min-h-screen selection:bg-slate-800 selection:text-white antialiased pb-16">
 
-  <!-- ==================== PANTALLA DE LOGIN PRIVADO ==================== -->
-  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-6 bg-[#f6f6f4]">
-    <div class="w-full max-w-sm bg-white border border-slate-200/80 rounded-3xl shadow-sm p-8">
-      <div class="flex items-center gap-3 mb-6">
-        <div class="w-10 h-10 rounded-2xl bg-slate-900 flex items-center justify-center text-white">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-          </svg>
+  <!-- Top Header Minimalista -->
+  <header class="sticky top-0 z-30 bg-[#f6f6f4]/90 backdrop-blur-md border-b border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center font-semibold text-white text-xs tracking-wider">
+          PM
         </div>
         <div>
-          <p class="text-[10px] uppercase tracking-[0.18em] text-slate-400 font-semibold">Acceso Privado</p>
-          <h1 class="text-base font-semibold text-slate-900">Porsche Movilidad · 00030323</h1>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-sm sm:text-base font-semibold text-slate-900 tracking-tight">Porsche Movilidad Colombia</h1>
+            <span class="px-2 py-0.5 text-[11px] font-mono-num font-medium bg-white text-slate-600 rounded-lg border border-slate-200/80">
+              Contrato 00030323
+            </span>
+          </div>
+          <p class="text-xs text-slate-500">
+            Alfonso Niño John Alejandro · CC. 80.897.297 · 84 Cuotas
+          </p>
         </div>
       </div>
 
-      <p id="auth-subtitle" class="text-xs text-slate-500 mb-6 leading-relaxed"></p>
-
-      <form id="auth-form" class="space-y-4">
-        <div>
-          <label class="block text-[11px] font-medium text-slate-500 mb-1.5">Usuario</label>
-          <input id="auth-user" type="text" required autocomplete="username"
-            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-slate-400 transition" />
-        </div>
-
-        <div>
-          <label id="auth-pass-label" class="block text-[11px] font-medium text-slate-500 mb-1.5">Contraseña Maestra</label>
-          <input id="auth-pass" type="password" required autocomplete="current-password"
-            placeholder="••••••••••••"
-            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-slate-400 transition" />
-        </div>
-
-        <div id="auth-confirm-group" class="hidden">
-          <label class="block text-[11px] font-medium text-slate-500 mb-1.5">Confirmar Contraseña</label>
-          <input id="auth-pass-confirm" type="password" autocomplete="new-password"
-            placeholder="Repite tu contraseña"
-            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-slate-400 transition" />
-        </div>
-
-        <div id="auth-error" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200/80 rounded-xl p-3"></div>
-
-        <button type="submit" id="auth-submit-btn"
-          class="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white font-medium text-sm rounded-xl transition cursor-pointer">
-          Ingresar
-        </button>
-      </form>
-
-      <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-        <span class="flex items-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-          Cifrado local SHA-256
-        </span>
-        <button type="button" id="toggle-reset-btn" class="text-slate-500 hover:text-slate-800 underline cursor-pointer">
-          ¿Olvidaste tu clave?
-        </button>
-      </div>
-
-      <!-- Panel de recuperación con número de contrato -->
-      <div id="reset-panel" class="hidden mt-4 p-4 bg-slate-50 border border-slate-200/80 rounded-2xl space-y-3">
-        <p class="text-xs text-slate-600">Ingresa el <strong>Número de Contrato</strong> del PDF para restablecer tu clave:</p>
-        <input id="reset-contract-input" type="text" placeholder="00030323"
-          class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-900 font-mono-num focus:outline-none focus:border-slate-400" />
-        <button type="button" id="confirm-reset-btn"
-          class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium rounded-xl transition cursor-pointer">
-          Validar y Crear Nueva Clave
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="exportCSV()" class="px-3.5 py-1.5 text-xs font-medium bg-white hover:bg-slate-50 text-slate-700 rounded-xl border border-slate-200/90 transition cursor-pointer">
+          Exportar CSV
         </button>
       </div>
     </div>
-  </div>
+  </header>
 
-  <!-- ==================== DASHBOARD PRINCIPAL ==================== -->
-  <div id="dashboard-screen" class="hidden pb-16">
-    <!-- Top Header Minimalista -->
-    <header class="sticky top-0 z-30 bg-[#f6f6f4]/90 backdrop-blur-md border-b border-slate-200/70">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center font-semibold text-white text-xs tracking-wider">
-            PM
-          </div>
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 space-y-6">
+
+    <!-- Progreso General del Plan -->
+    <div class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+      <div class="space-y-3 w-full">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-medium uppercase tracking-wider text-slate-400">Progreso General del Plan</span>
+          <span id="progress-label" class="font-mono-num font-semibold text-slate-800">0 / 84 cuotas (0.0%)</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 KPIs Principales -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+        <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Total Falta por Pagar</p>
+        <p id="kpi-remaining-total" class="text-2xl font-semibold font-mono-num text-slate-900 mt-2">$0</p>
+        <p id="kpi-remaining-sub" class="text-xs text-slate-500 mt-1.5">Incluye cuota final #84</p>
+      </div>
+
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+        <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Saldo Capital Vigente</p>
+        <p id="kpi-capital-balance" class="text-2xl font-semibold font-mono-num text-amber-600 mt-2">$60.000.000</p>
+        <p id="kpi-capital-sub" class="text-xs text-slate-500 mt-1.5">De $60.000.000 financiados</p>
+      </div>
+
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+        <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Total Pagado Acumulado</p>
+        <p id="kpi-paid-total" class="text-2xl font-semibold font-mono-num text-emerald-600 mt-2">$0</p>
+        <p id="kpi-paid-sub" class="text-xs text-slate-500 mt-1.5">Capital + Intereses + Seguro</p>
+      </div>
+
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+        <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Próxima Cuota Pendiente</p>
+        <p id="kpi-next-date" class="text-2xl font-semibold font-mono-num text-sky-600 mt-2">31/12/2025</p>
+        <p id="kpi-next-amount" class="text-xs text-slate-500 mt-1.5">Cuota #1 · $1.345.890</p>
+      </div>
+    </div>
+
+    <!-- ==================== SECCIÓN DE GRÁFICAS DE DASHBOARD ==================== -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Gráfica 1: Curva Dual Evolución Saldo vs Pagado -->
+      <div class="lg:col-span-8 bg-white border border-slate-200/80 rounded-2xl p-6 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
           <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h1 class="text-sm sm:text-base font-semibold text-slate-900 tracking-tight">Porsche Movilidad Colombia</h1>
-              <span class="px-2 py-0.5 text-[11px] font-mono-num font-medium bg-white text-slate-600 rounded-lg border border-slate-200/80">
-                Contrato 00030323
-              </span>
-            </div>
-            <p class="text-xs text-slate-500">
-              Alfonso Niño John Alejandro · CC. 80.897.297 · 84 Cuotas
-            </p>
+            <h2 class="text-sm font-semibold text-slate-900">Evolución de Saldo Capital vs. Pagado Acumulado</h2>
+            <p class="text-xs text-slate-500">Trayectoria de 84 meses incluyendo salto residual en Noviembre 2032</p>
           </div>
+          <span id="chart-marker-badge" class="px-2.5 py-1 text-[11px] font-mono-num bg-slate-100 text-slate-600 rounded-lg self-start">
+            Última cuota pagada: #0
+          </span>
+        </div>
+        <div class="h-68">
+          <canvas id="evolutionChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Gráfica 2: Dona de Composición -->
+      <div class="lg:col-span-4 bg-white border border-slate-200/80 rounded-2xl p-6 shadow-[0_1px_2px_rgba(0,0,0,0.02)] flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h2 class="text-sm font-semibold text-slate-900">Composición Financiera</h2>
+            <div class="flex bg-slate-100 p-0.5 rounded-lg text-[11px]">
+              <button id="donut-mode-pending" onclick="setDonutMode('pending')" class="px-2.5 py-1 rounded-md bg-white text-slate-900 font-medium shadow-xs cursor-pointer">
+                Pendiente
+              </button>
+              <button id="donut-mode-total" onclick="setDonutMode('total')" class="px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-900 cursor-pointer">
+                Total Plan
+              </button>
+            </div>
+          </div>
+          <p id="donut-subtitle" class="text-xs text-slate-500 mb-3">Desglose de lo que falta por pagar</p>
+        </div>
+        <div class="h-52 relative flex items-center justify-center">
+          <canvas id="compositionChart"></canvas>
+        </div>
+        <div id="donut-legend-stats" class="grid grid-cols-3 gap-2 pt-3 mt-2 border-t border-slate-100 text-center text-[11px]"></div>
+      </div>
+
+      <!-- Gráfica 3: Comparativa Anual Apilada -->
+      <div class="lg:col-span-6 bg-white border border-slate-200/80 rounded-2xl p-6 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+        <div class="mb-4">
+          <h2 class="text-sm font-semibold text-slate-900">Desembolso Anual por Rubro (2025 – 2032)</h2>
+          <p class="text-xs text-slate-500">Distribución anual entre Capital amortizado, Intereses y Seguro de vida</p>
+        </div>
+        <div class="h-60">
+          <canvas id="annualChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Gráfica 4: Curva Cruzada Eficiencia Interés vs Capital -->
+      <div class="lg:col-span-6 bg-white border border-slate-200/80 rounded-2xl p-6 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+        <div class="mb-4">
+          <h2 class="text-sm font-semibold text-slate-900">Curva de Eficiencia: % Interés vs. % Capital por Cuota</h2>
+          <p class="text-xs text-slate-500">Punto de cruce donde el abono a capital supera al pago de intereses (Cuota #58)</p>
+        </div>
+        <div class="h-60">
+          <canvas id="efficiencyChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Simulador de Abono Extraordinario a Capital -->
+    <div class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-sm font-semibold text-slate-900">Simulador de Abono Extraordinario a Capital</h2>
+          <p class="text-xs text-slate-500">Calcula el impacto inmediato sobre tu saldo capital vigente actual</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="relative">
+            <span class="absolute left-3.5 top-2 text-xs text-slate-400">$</span>
+            <input id="extra-payment-input" type="number" step="500000" min="0" placeholder="Ej. 5000000"
+              oninput="updateSimulator()"
+              class="pl-7 pr-3.5 py-1.5 w-48 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono-num text-slate-900 focus:outline-none focus:bg-white focus:border-slate-400" />
+          </div>
+          <div class="text-xs bg-slate-50 border border-slate-200/80 px-3.5 py-2 rounded-xl text-slate-600">
+            Nuevo Saldo Proyectado: <span id="sim-new-balance" class="font-mono-num font-semibold text-emerald-600 ml-1">$60.000.000</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla Interactiva de 84 Cuotas -->
+    <div class="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+      <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-sm sm:text-base font-semibold text-slate-900">Tabla de Amortización (84 Meses)</h2>
+          <p class="text-xs text-slate-500">Haz clic en cualquier fila para registrar o desmarcar el pago de esa cuota</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="exportCSV()" class="px-3.5 py-1.5 text-xs font-medium bg-white hover:bg-slate-50 text-slate-700 rounded-xl border border-slate-200/90 transition cursor-pointer">
-            Exportar CSV
-          </button>
-          <button onclick="openChangePassword()" class="px-3.5 py-1.5 text-xs font-medium bg-white hover:bg-slate-50 text-slate-700 rounded-xl border border-slate-200/90 transition cursor-pointer">
-            Cambiar Clave
-          </button>
-          <button onclick="logout()" class="px-3.5 py-1.5 text-xs font-medium bg-slate-900 hover:bg-slate-800 text-white rounded-xl transition cursor-pointer">
-            Cerrar Sesión
-          </button>
-        </div>
-      </div>
-    </header>
+          <select id="filter-status" onchange="renderTable()" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 focus:outline-none focus:border-slate-400">
+            <option value="all">Todas (84)</option>
+            <option value="pending">Solo Pendientes</option>
+            <option value="paid">Solo Pagadas</option>
+          </select>
 
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 space-y-6">
+          <select id="filter-year" onchange="renderTable()" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 focus:outline-none focus:border-slate-400">
+            <option value="all">Todos los años</option>
+            <option value="2025">2025</option>
+            <option value="2026">2026</option>
+            <option value="2027">2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
+            <option value="2031">2031</option>
+            <option value="2032">2032</option>
+          </select>
 
-      <!-- Progreso General del Plan -->
-      <div class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
-        <div class="space-y-3 w-full">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-medium uppercase tracking-wider text-slate-400">Progreso General del Plan</span>
-            <span id="progress-label" class="font-mono-num font-semibold text-slate-800">0 / 84 cuotas (0.0%)</span>
-          </div>
-          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-            <div id="progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
-          </div>
+          <input id="search-input" type="text" oninput="renderTable()" placeholder="Buscar cuota o fecha..."
+            class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-slate-400" />
         </div>
       </div>
 
-      <!-- 4 KPIs Principales -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
-          <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Total Falta por Pagar</p>
-          <p id="kpi-remaining-total" class="text-2xl font-semibold font-mono-num text-slate-900 mt-2">$0</p>
-          <p id="kpi-remaining-sub" class="text-xs text-slate-500 mt-1.5">Incluye cuota final #84</p>
-        </div>
-
-        <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
-          <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Saldo Capital Vigente</p>
-          <p id="kpi-capital-balance" class="text-2xl font-semibold font-mono-num text-amber-600 mt-2">$60.000.000</p>
-          <p id="kpi-capital-sub" class="text-xs text-slate-500 mt-1.5">De $60.000.000 financiados</p>
-        </div>
-
-        <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
-          <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Total Pagado Acumulado</p>
-          <p id="kpi-paid-total" class="text-2xl font-semibold font-mono-num text-emerald-600 mt-2">$0</p>
-          <p id="kpi-paid-sub" class="text-xs text-slate-500 mt-1.5">Capital + Intereses + Seguro</p>
-        </div>
-
-        <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
-          <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Próxima Cuota Pendiente</p>
-          <p id="kpi-next-date" class="text-2xl font-semibold font-mono-num text-sky-600 mt-2">31/12/2025</p>
-          <p id="kpi-next-amount" class="text-xs text-slate-500 mt-1.5">Cuota #1 · $1.345.890</p>
-        </div>
+      <div class="overflow-x-auto max-h-[600px]">
+        <table class="w-full text-left border-collapse">
+          <thead class="sticky top-0 z-10 bg-slate-50/95 backdrop-blur-xs text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-200/80">
+            <tr>
+              <th class="py-3 px-4 text-center font-medium">Estado</th>
+              <th class="py-3 px-3 font-medium">Mes</th>
+              <th class="py-3 px-3 font-medium">Vencimiento</th>
+              <th class="py-3 px-3 text-right font-medium">Cuota Total</th>
+              <th class="py-3 px-3 text-right font-medium">Seguro Vida</th>
+              <th class="py-3 px-3 text-right font-medium">Financiación</th>
+              <th class="py-3 px-3 text-right font-medium">Intereses</th>
+              <th class="py-3 px-3 text-right font-medium">Capital</th>
+              <th class="py-3 px-4 text-right font-medium">Saldo Capital</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
+        </table>
       </div>
+    </div>
 
-      <!-- ==================== SECCIÓN DE GRÁFICAS DE DASHBOARD ==================== -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Gráfica 1: Curva Dual Evolución Saldo vs Pagado -->
-        <div class="lg:col-span-8 bg-white border border-slate-200/80 rounded-2xl p-6 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
-            <div>
-              <h2 class="text-sm font-semibold text-slate-900">Evolución de Saldo Capital vs. Pagado Acumulado</h2>
-              <p class="text-xs text-slate-500">Trayectoria de 84 meses incluyendo salto residual en Noviembre 2032</p>
-            </div>
-            <span id="chart-marker-badge" class="px-2.5 py-1 text-[11px] font-mono-num bg-slate-100 text-slate-600 rounded-lg self-start">
-              Última cuota pagada: #0
-            </span>
-          </div>
-          <div class="h-68">
-            <canvas id="evolutionChart"></canvas>
-          </div>
-        </div>
-
-        <!-- Gráfica 2: Dona de Composición -->
-        <div class="lg:col-span-4 bg-white border border-slate-200/80 rounded-2xl p-6 shadow-[0_1px_2px_rgba(0,0,0,0.02)] flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <h2 class="text-sm font-semibold text-slate-900">Composición Financiera</h2>
-              <div class="flex bg-slate-100 p-0.5 rounded-lg text-[11px]">
-                <button id="donut-mode-pending" onclick="setDonutMode('pending')" class="px-2.5 py-1 rounded-md bg-white text-slate-900 font-medium shadow-xs cursor-pointer">
-                  Pendiente
-                </button>
-                <button id="donut-mode-total" onclick="setDonutMode('total')" class="px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-900 cursor-pointer">
-                  Total Plan
-                </button>
-              </div>
-            </div>
-            <p id="donut-subtitle" class="text-xs text-slate-500 mb-3">Desglose de lo que falta por pagar</p>
-          </div>
-          <div class="h-52 relative flex items-center justify-center">
-            <canvas id="compositionChart"></canvas>
-          </div>
-          <div id="donut-legend-stats" class="grid grid-cols-3 gap-2 pt-3 mt-2 border-t border-slate-100 text-center text-[11px]"></div>
-        </div>
-
-        <!-- Gráfica 3: Comparativa Anual Apilada -->
-        <div class="lg:col-span-6 bg-white border border-slate-200/80 rounded-2xl p-6 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
-          <div class="mb-4">
-            <h2 class="text-sm font-semibold text-slate-900">Desembolso Anual por Rubro (2025 – 2032)</h2>
-            <p class="text-xs text-slate-500">Distribución anual entre Capital amortizado, Intereses y Seguro de vida</p>
-          </div>
-          <div class="h-60">
-            <canvas id="annualChart"></canvas>
-          </div>
-        </div>
-
-        <!-- Gráfica 4: Curva Cruzada Eficiencia Interés vs Capital -->
-        <div class="lg:col-span-6 bg-white border border-slate-200/80 rounded-2xl p-6 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
-          <div class="mb-4">
-            <h2 class="text-sm font-semibold text-slate-900">Curva de Eficiencia: % Interés vs. % Capital por Cuota</h2>
-            <p class="text-xs text-slate-500">Punto de cruce donde el abono a capital supera al pago de intereses (Cuota #58)</p>
-          </div>
-          <div class="h-60">
-            <canvas id="efficiencyChart"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <!-- Simulador de Abono Extraordinario a Capital -->
-      <div class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-sm font-semibold text-slate-900">Simulador de Abono Extraordinario a Capital</h2>
-            <p class="text-xs text-slate-500">Calcula el impacto inmediato sobre tu saldo capital vigente actual</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-3">
-            <div class="relative">
-              <span class="absolute left-3.5 top-2 text-xs text-slate-400">$</span>
-              <input id="extra-payment-input" type="number" step="500000" min="0" placeholder="Ej. 5000000"
-                oninput="updateSimulator()"
-                class="pl-7 pr-3.5 py-1.5 w-48 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono-num text-slate-900 focus:outline-none focus:bg-white focus:border-slate-400" />
-            </div>
-            <div class="text-xs bg-slate-50 border border-slate-200/80 px-3.5 py-2 rounded-xl text-slate-600">
-              Nuevo Saldo Proyectado: <span id="sim-new-balance" class="font-mono-num font-semibold text-emerald-600 ml-1">$60.000.000</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tabla Interactiva de 84 Cuotas -->
-      <div class="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
-        <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-sm sm:text-base font-semibold text-slate-900">Tabla de Amortización (84 Meses)</h2>
-            <p class="text-xs text-slate-500">Haz clic en cualquier fila para registrar o desmarcar el pago de esa cuota</p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="filter-status" onchange="renderTable()" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 focus:outline-none focus:border-slate-400">
-              <option value="all">Todas (84)</option>
-              <option value="pending">Solo Pendientes</option>
-              <option value="paid">Solo Pagadas</option>
-            </select>
-
-            <select id="filter-year" onchange="renderTable()" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 focus:outline-none focus:border-slate-400">
-              <option value="all">Todos los años</option>
-              <option value="2025">2025</option>
-              <option value="2026">2026</option>
-              <option value="2027">2027</option>
-              <option value="2028">2028</option>
-              <option value="2029">2029</option>
-              <option value="2030">2030</option>
-              <option value="2031">2031</option>
-              <option value="2032">2032</option>
-            </select>
-
-            <input id="search-input" type="text" oninput="renderTable()" placeholder="Buscar cuota o fecha..."
-              class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-slate-400" />
-          </div>
-        </div>
-
-        <div class="overflow-x-auto max-h-[600px]">
-          <table class="w-full text-left border-collapse">
-            <thead class="sticky top-0 z-10 bg-slate-50/95 backdrop-blur-xs text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-200/80">
-              <tr>
-                <th class="py-3 px-4 text-center font-medium">Estado</th>
-                <th class="py-3 px-3 font-medium">Mes</th>
-                <th class="py-3 px-3 font-medium">Vencimiento</th>
-                <th class="py-3 px-3 text-right font-medium">Cuota Total</th>
-                <th class="py-3 px-3 text-right font-medium">Seguro Vida</th>
-                <th class="py-3 px-3 text-right font-medium">Financiación</th>
-                <th class="py-3 px-3 text-right font-medium">Intereses</th>
-                <th class="py-3 px-3 text-right font-medium">Capital</th>
-                <th class="py-3 px-4 text-right font-medium">Saldo Capital</th>
-              </tr>
-            </thead>
-            <tbody id="schedule-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <footer class="text-center text-[11px] text-slate-400 pt-2">
-        Porsche Movilidad Colombia S.A.S. · Contrato 00030323 · Plan sujeto a variaciones de IBR.
-      </footer>
-    </main>
-  </div>
+    <footer class="text-center text-[11px] text-slate-400 pt-2">
+      Porsche Movilidad Colombia S.A.S. · Contrato 00030323 · Plan sujeto a variaciones de IBR.
+    </footer>
+  </main>
 
   <script>
     // ==================== DATOS EXACTOS DEL CONTRATO 00030323 ====================
@@ -341,155 +263,16 @@
       saldo: r[7]
     }));
 
-    const CONTRACT_NUMBER = "00030323";
-    const DEFAULT_USER = "alejo1985-stack";
-
-    const STORAGE_KEYS = {
-      PAID: "porsche_00030323_paid_v1",
-      AUTH_HASH: "porsche_00030323_auth_hash_v1",
-      AUTH_USER: "porsche_00030323_auth_user_v1",
-      SESSION: "porsche_00030323_session_active"
-    };
-
-    let paidSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.PAID) || "[]"));
+    const STORAGE_KEY_PAID = "porsche_00030323_paid_v1";
+    let paidSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_PAID) || "[]"));
     let donutMode = "pending";
     let charts = {};
 
-    // ==================== UTILIDADES DE FORMATO Y CRIPTOGRAFÍA ====================
     const fmtCOP = (val) => "$" + Math.round(val).toLocaleString("es-CO");
-
-    async function sha256(text) {
-      const enc = new TextEncoder().encode(text);
-      const buf = await crypto.subtle.digest("SHA-256", enc);
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-    }
-
-    // ==================== AUTENTICACIÓN PRIVADA ====================
-    let isSetupMode = false;
-
-    function initAuthUI() {
-      const savedHash = localStorage.getItem(STORAGE_KEYS.AUTH_HASH);
-      const savedUser = localStorage.getItem(STORAGE_KEYS.AUTH_USER) || DEFAULT_USER;
-      const isLoggedIn = sessionStorage.getItem(STORAGE_KEYS.SESSION) === "true";
-
-      if (isLoggedIn && savedHash) {
-        showDashboard();
-        return;
-      }
-
-      document.getElementById("auth-screen").classList.remove("hidden");
-      document.getElementById("dashboard-screen").classList.add("hidden");
-      document.getElementById("auth-user").value = savedUser;
-
-      setSetupMode(!savedHash);
-    }
-
-    function setSetupMode(enable) {
-      isSetupMode = enable;
-      const subtitle = document.getElementById("auth-subtitle");
-      const passLabel = document.getElementById("auth-pass-label");
-      const confirmGroup = document.getElementById("auth-confirm-group");
-      const submitBtn = document.getElementById("auth-submit-btn");
-
-      if (enable) {
-        subtitle.textContent = "Configuración inicial: crea tu contraseña maestra personal para proteger el acceso a tu plan.";
-        passLabel.textContent = "Nueva Contraseña Maestra";
-        confirmGroup.classList.remove("hidden");
-        submitBtn.textContent = "Guardar Clave y Entrar";
-      } else {
-        subtitle.textContent = "Ingresa tus credenciales personales para administrar las cuotas del contrato 00030323.";
-        passLabel.textContent = "Contraseña Maestra";
-        confirmGroup.classList.add("hidden");
-        submitBtn.textContent = "Ingresar";
-      }
-    }
-
-    document.getElementById("auth-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const errBox = document.getElementById("auth-error");
-      errBox.classList.add("hidden");
-
-      const user = document.getElementById("auth-user").value.trim();
-      const pass = document.getElementById("auth-pass").value;
-
-      if (!user || pass.length < 4) {
-        errBox.textContent = "El usuario es obligatorio y la contraseña debe tener al menos 4 caracteres.";
-        errBox.classList.remove("hidden");
-        return;
-      }
-
-      if (isSetupMode) {
-        const confirmPass = document.getElementById("auth-pass-confirm").value;
-        if (pass !== confirmPass) {
-          errBox.textContent = "Las contraseñas no coinciden. Verifica e intenta de nuevo.";
-          errBox.classList.remove("hidden");
-          return;
-        }
-        const hash = await sha256(user.toLowerCase() + ":" + pass);
-        localStorage.setItem(STORAGE_KEYS.AUTH_USER, user);
-        localStorage.setItem(STORAGE_KEYS.AUTH_HASH, hash);
-        sessionStorage.setItem(STORAGE_KEYS.SESSION, "true");
-        showDashboard();
-      } else {
-        const savedUser = (localStorage.getItem(STORAGE_KEYS.AUTH_USER) || DEFAULT_USER).toLowerCase();
-        const savedHash = localStorage.getItem(STORAGE_KEYS.AUTH_HASH);
-        const inputHash = await sha256(user.toLowerCase() + ":" + pass);
-
-        if (user.toLowerCase() === savedUser && inputHash === savedHash) {
-          sessionStorage.setItem(STORAGE_KEYS.SESSION, "true");
-          showDashboard();
-        } else {
-          errBox.textContent = "Usuario o contraseña incorrectos.";
-          errBox.classList.remove("hidden");
-        }
-      }
-    });
-
-    document.getElementById("toggle-reset-btn").addEventListener("click", () => {
-      document.getElementById("reset-panel").classList.toggle("hidden");
-    });
-
-    document.getElementById("confirm-reset-btn").addEventListener("click", () => {
-      const val = document.getElementById("reset-contract-input").value.trim();
-      const errBox = document.getElementById("auth-error");
-      if (val === CONTRACT_NUMBER) {
-        localStorage.removeItem(STORAGE_KEYS.AUTH_HASH);
-        document.getElementById("reset-panel").classList.add("hidden");
-        document.getElementById("auth-pass").value = "";
-        document.getElementById("auth-pass-confirm").value = "";
-        errBox.classList.add("hidden");
-        setSetupMode(true);
-      } else {
-        errBox.textContent = "Número de contrato incorrecto.";
-        errBox.classList.remove("hidden");
-      }
-    });
-
-    function logout() {
-      sessionStorage.removeItem(STORAGE_KEYS.SESSION);
-      document.getElementById("auth-pass").value = "";
-      initAuthUI();
-    }
-
-    function openChangePassword() {
-      sessionStorage.removeItem(STORAGE_KEYS.SESSION);
-      document.getElementById("auth-screen").classList.remove("hidden");
-      document.getElementById("dashboard-screen").classList.add("hidden");
-      document.getElementById("auth-pass").value = "";
-      document.getElementById("auth-pass-confirm").value = "";
-      setSetupMode(true);
-    }
-
-    function showDashboard() {
-      document.getElementById("auth-screen").classList.add("hidden");
-      document.getElementById("dashboard-screen").classList.remove("hidden");
-      initCharts();
-      refreshAll();
-    }
 
     // ==================== LÓGICA DE CONTROL DE PAGOS ====================
     function savePaid() {
-      localStorage.setItem(STORAGE_KEYS.PAID, JSON.stringify([...paidSet]));
+      localStorage.setItem(STORAGE_KEY_PAID, JSON.stringify([...paidSet]));
     }
 
     function toggleCuota(mes) {
@@ -903,8 +686,9 @@
       URL.revokeObjectURL(url);
     }
 
-    // Iniciar app
-    initAuthUI();
+    // Iniciar app directamente
+    initCharts();
+    refreshAll();
   </script>
 </body>
 </html>
